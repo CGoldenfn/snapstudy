@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * Dark slate by default-preference, with a matching light theme. Both follow
+ * the device setting. One accent (highlighter amber) is reserved for the
+ * primary action and progress; green and red are only ever used for
+ * right / wrong feedback.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --line: #dfe3e8;
+  --line-strong: #c5ccd6;
+  --fg: #0f141b;
+  --muted: #545e6e;
+  --faint: #7d8796;
+
+  --accent: #f5b83d;
+  --accent-hover: #f0ad24;
+  --accent-ink: #1c1400;
+  --accent-text: #8a5a00;
+  --accent-soft: rgb(245 184 61 / 0.16);
+
+  --good: #0b7a48;
+  --good-soft: rgb(11 122 72 / 0.09);
+  --good-line: rgb(11 122 72 / 0.45);
+  --bad: #c2302f;
+  --bad-soft: rgb(194 48 47 / 0.08);
+  --bad-line: rgb(194 48 47 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #0e1217;
+    --surface: #141920;
+    --surface-2: #1b222b;
+    --line: #252d38;
+    --line-strong: #38424f;
+    --fg: #eef1f5;
+    --muted: #9aa4b4;
+    --faint: #6d7888;
+
+    --accent: #f5b83d;
+    --accent-hover: #ffc755;
+    --accent-ink: #1c1400;
+    --accent-text: #f5b83d;
+    --accent-soft: rgb(245 184 61 / 0.1);
+
+    --good: #45d492;
+    --good-soft: rgb(69 212 146 / 0.1);
+    --good-line: rgb(69 212 146 / 0.45);
+    --bad: #ff7370;
+    --bad-soft: rgb(255 115 112 / 0.1);
+    --bad-line: rgb(255 115 112 / 0.45);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-good-line: var(--good-line);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-line: var(--bad-line);
+
+  --font-sans:
+    var(--font-instrument), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overscroll-behavior-y: none;
+    touch-action: manipulation;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+@layer components {
+  /* Horizontal scrollers without a visible scrollbar (mode pills, recent scans). */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Camera-viewfinder corner marks on the capture zone. */
+  .viewfinder {
+    position: relative;
+  }
+  .viewfinder::before,
+  .viewfinder::after,
+  .viewfinder > .viewfinder-bottom::before,
+  .viewfinder > .viewfinder-bottom::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--fg);
+    pointer-events: none;
+  }
+  .viewfinder::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+    border-top-left-radius: 14px;
+  }
+  .viewfinder::after {
+    top: -1px;
+    right: -1px;
+    border-left: 0;
+    border-bottom: 0;
+    border-top-right-radius: 14px;
+  }
+  .viewfinder > .viewfinder-bottom::before {
+    bottom: -1px;
+    left: -1px;
+    border-right: 0;
+    border-top: 0;
+    border-bottom-left-radius: 14px;
+  }
+  .viewfinder > .viewfinder-bottom::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: 0;
+    border-top: 0;
+    border-bottom-right-radius: 14px;
+  }
+
+  /* 3D flip for flashcards. */
+  .flip-scene {
+    perspective: 1400px;
+  }
+  .flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+  .flip-card.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-face-back {
+    transform: rotateY(180deg);
+  }
+
+  /* Feedback reveal after answering a question. */
+  .reveal {
+    animation: reveal 220ms ease-out both;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .spin {
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: none;
+  }
+  .reveal {
+    animation: none;
+  }
+  .spin {
+    animation-duration: 1.6s;
+  }
+}
